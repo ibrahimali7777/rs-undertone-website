@@ -1,0 +1,538 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+/* ---------- Design tokens: fonts, colours, breakpoints ---------- */
+@theme {
+  /* phone: below 810px · tablet: 810px and up · desktop: 1200px and up */
+  --breakpoint-*: initial;
+  --breakpoint-md: 810px;
+  --breakpoint-lg: 1200px;
+
+  --font-sans: "Hanken Grotesk", "Hanken Stand-in", sans-serif;
+  --font-serif: "Instrument Serif", "Instrument Stand-in", serif;
+  --font-mono: "JetBrains Mono", "JetBrains Stand-in", monospace;
+
+  /* text */
+  --color-ink: #0a2540;
+  --color-body: #425466;
+  --color-muted: #5c6b80;
+  --color-faint: #a9b4c4;
+  /* surfaces and lines */
+  --color-page: #f6f9fc;
+  --color-panel: #eef2f7;
+  --color-line: #e3e8ee;
+  --color-line-strong: #d1d9e2;
+  --color-line-dark: #30344a;
+  --color-rail: #6e91c8;
+  /* dark backgrounds */
+  --color-night: #030a1f;
+  --color-deep: #0a1f4d;
+  --color-coal: #0b0c14;
+  --color-coal-soft: #171927;
+  /* blues, from strong to light */
+  --color-royal: #1b3f99;
+  --color-blue: #2459c9;
+  --color-azure: #4f86f7;
+  --color-sky: #7db8ff;
+  --color-sky-soft: #9cc8ff;
+  --color-cyan: #5ad1ff;
+  --color-night-text: #b4c6e4;
+  --color-frost: #cfe8ff;
+  --color-ice: #d8f4ff;
+  --color-mist: #eaf4ff;
+  --color-coral: #ff8a6b;
+
+  --shadow-soft: 0 1px 2px rgba(10, 37, 64, 0.04);
+  --shadow-icon: 0 10px 20px -12px rgba(36, 89, 201, 0.6);
+  --shadow-button: 0 10px 22px -12px rgba(36, 89, 201, 0.5), 0 12px 24px -14px rgba(125, 184, 255, 0.5);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-pulse-dot: pulse-dot 1.4s ease-in-out infinite;
+  --animate-caret: caret 0.8s steps(1) infinite;
+  --animate-rise: rise 0.5s var(--ease-out-soft) both;
+  --animate-marquee: marquee var(--marquee-time) linear infinite;
+}
+
+/* ---------- Text styles (size changes at each breakpoint) ---------- */
+@utility type-display {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  @variant md {
+    font-size: 58px;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+  }
+  @variant lg {
+    font-size: 76px;
+    line-height: 1.02;
+  }
+}
+@utility type-h1 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 38px;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  @variant md {
+    font-size: 52px;
+  }
+  @variant lg {
+    font-size: 64px;
+  }
+}
+@utility type-h2 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  @variant md {
+    font-size: 38px;
+  }
+  @variant lg {
+    font-size: 44px;
+  }
+}
+@utility type-h3 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  @variant md {
+    font-size: 22px;
+  }
+}
+@utility type-h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+@utility type-quote {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  @variant md {
+    font-size: 30px;
+  }
+}
+@utility type-stat {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  @variant md {
+    font-size: 56px;
+  }
+}
+@utility type-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+  @variant lg {
+    font-size: 18px;
+  }
+}
+@utility type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+@utility type-small {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+}
+@utility type-strong {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+@utility type-button {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+}
+@utility type-badge {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.4;
+}
+@utility type-logo {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+@utility type-mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+/* ---------- Lines that take no space in the layout ---------- */
+/* frame: a line around a box · edge-t / edge-l / edge-b: a line on one side. Colour: outline-* or edge-color-* */
+@utility frame {
+  outline: 1px solid var(--color-line);
+  outline-offset: -1px;
+}
+@property --edge-t {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --edge-l {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --edge-b {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --edge-color {
+  syntax: "*";
+  inherits: false;
+}
+@utility edge-t {
+  --edge-t: inset 0 1px 0 var(--edge-color, var(--color-line));
+  box-shadow: var(--edge-t), var(--edge-l), var(--edge-b);
+}
+@utility edge-l {
+  --edge-l: inset 1px 0 0 var(--edge-color, var(--color-line));
+  box-shadow: var(--edge-t), var(--edge-l), var(--edge-b);
+}
+@utility edge-b {
+  --edge-b: inset 0 -1px 0 var(--edge-color, var(--color-line));
+  box-shadow: var(--edge-t), var(--edge-l), var(--edge-b);
+}
+@utility edge-color-* {
+  --edge-color: --value(--color-*, [color]);
+  --edge-color: --alpha(--value(--color-*) / --modifier(integer) * 1%);
+}
+
+/* ---------- Page ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    line-height: normal;
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "blwf", "cv03", "cv04", "cv09", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* ---------- Scroll-in animations (used by Reveal and SplitText) ---------- */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: var(--from);
+  }
+}
+@keyframes split {
+  from {
+    opacity: 0;
+    transform: var(--split-from);
+  }
+}
+@keyframes split-blur {
+  from {
+    opacity: 0;
+    transform: var(--split-from);
+    filter: blur(10px);
+  }
+}
+.reveal {
+  animation-name: reveal;
+  animation-fill-mode: backwards;
+}
+.reveal[data-reveal="waiting"] {
+  animation-name: none;
+  opacity: 0.001;
+  transform: var(--from);
+}
+.split-piece {
+  display: inline-block;
+  white-space: nowrap;
+  animation: split var(--split-time) var(--split-curve) backwards;
+}
+.split-blur .split-piece {
+  animation-name: split-blur;
+}
+[data-split="waiting"] .split-piece {
+  animation-name: none;
+  opacity: 0.001;
+}
+
+/* ---------- Small movements ---------- */
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes caret {
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 12px));
+  }
+}
+/* Sound bars that grow and shrink; --low is the smallest size */
+@keyframes bars {
+  0%,
+  100% {
+    transform: scaleY(var(--low, 0.35));
+  }
+}
+@keyframes fill-width {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Home page: the five bars of the round RS sign, and the light that falls down the line below it */
+@keyframes sign-bars {
+  to {
+    transform: scaleY(0.62);
+    opacity: 0.75;
+  }
+}
+@keyframes drop {
+  80%,
+  100% {
+    transform: translateY(86px);
+    opacity: 0;
+  }
+}
+/* Security page: ring around the step you are looking at */
+@keyframes ring {
+  from {
+    box-shadow: 0 0 0 0 rgba(90, 209, 255, 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 12px rgba(90, 209, 255, 0);
+  }
+}
+@keyframes ring-soft {
+  50% {
+    box-shadow: 0 0 0 6px rgba(90, 209, 255, 0.18);
+  }
+}
+
+/* Team pages: the small animated team pictures */
+@keyframes team-grow {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+}
+@keyframes team-pop {
+  28% {
+    transform: scale(1.28);
+  }
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes team-ring {
+  from {
+    transform: scale(0.55);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+@keyframes team-beat {
+  20% {
+    transform: scale(1.14);
+  }
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes team-move {
+  0%,
+  10%,
+  90%,
+  100% {
+    transform: none;
+  }
+  45%,
+  55% {
+    transform: translate(12px, 8px);
+  }
+}
+@keyframes team-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0.15;
+  }
+}
+@keyframes team-nudge {
+  50% {
+    transform: translateX(-1.5px);
+  }
+}
+
+/* Contact page: life-ring, megaphone and rising line */
+@keyframes life-ring {
+  25%,
+  50% {
+    transform: rotate(90deg);
+  }
+  75%,
+  100% {
+    transform: rotate(180deg);
+  }
+}
+@keyframes shout {
+  25% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: none;
+  }
+  75% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes sound-out {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+}
+@keyframes draw-line {
+  0%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+  45%,
+  85% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes draw-tip {
+  0%,
+  40%,
+  100% {
+    opacity: 0;
+  }
+  50%,
+  85% {
+    opacity: 1;
+  }
+}
+
+/* Slider on the team pages; --filled is the blue part */
+@utility range {
+  width: 100%;
+  height: 28px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+  --track: linear-gradient(90deg, var(--color-blue) var(--filled), var(--color-line) var(--filled));
+  &::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 6px;
+    background: var(--track);
+  }
+  &::-moz-range-track {
+    height: 6px;
+    border-radius: 6px;
+    background: var(--track);
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin-top: -9px;
+    border-radius: 24px;
+    background: #fff;
+    border: 2px solid var(--color-blue);
+    box-shadow: 0 2px 6px rgba(10, 37, 64, 0.16);
+    transition: transform 0.2s;
+  }
+  &::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 24px;
+    background: #fff;
+    border: 2px solid var(--color-blue);
+    box-shadow: 0 2px 6px rgba(10, 37, 64, 0.16);
+  }
+  &:hover::-webkit-slider-thumb,
+  &:focus-visible::-webkit-slider-thumb {
+    transform: scale(1.12);
+  }
+}
+
+/* Integrations page: the soft cursor in the dark window */
+@keyframes caret-soft {
+  to {
+    opacity: 0;
+  }
+}

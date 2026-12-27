@@ -1,0 +1,61 @@
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-italic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* System fonts stretched to the same size, shown for the moment a font is still loading: the text does not jump */
+@font-face {
+  font-family: "Hanken Stand-in";
+  src: local("Arial");
+  ascent-override: 98.46%;
+  descent-override: 29.83%;
+  line-gap-override: 0%;
+  size-adjust: 101.56%;
+}
+@font-face {
+  font-family: "Instrument Stand-in";
+  src: local("Times New Roman");
+  ascent-override: 117.87%;
+  descent-override: 36.91%;
+  line-gap-override: 0%;
+  size-adjust: 83.99%;
+}
+@font-face {
+  font-family: "JetBrains Stand-in";
+  src: local("Arial");
+  ascent-override: 77.57%;
+  descent-override: 22.82%;
+  line-gap-override: 0%;
+  size-adjust: 131.49%;
+}
