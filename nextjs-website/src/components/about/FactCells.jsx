@@ -13,7 +13,9 @@ function CountUp({ to, start }) {
     const counter = animate(0, to, {
       duration: 1.4,
       ease: [0.16, 1, 0.3, 1],
-      onUpdate: (value) => (ref.current.textContent = Math.round(value)),
+      onUpdate(value) {
+        if (ref.current) ref.current.textContent = Math.round(value);
+      },
     });
     return () => counter.stop();
   }, [start, to]);

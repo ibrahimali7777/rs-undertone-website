@@ -296,6 +296,7 @@ export default function VoiceFlow() {
     /** Uncovers the note line by line. */
     function showNotes(written) {
       linesRef.current.forEach((line, i) => {
+        if (!line) return; // the visitor is just leaving the page
         const done = clamp(written - i, 0, 1);
         const [text, placeholder] = line.querySelectorAll("[data-part]");
         text.style.clipPath = `inset(0 ${Math.round(100 - done * 100)}% 0 0)`;

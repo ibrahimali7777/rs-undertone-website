@@ -17,6 +17,7 @@ export default function ScrollSteps() {
     let target = 0;
 
     function show() {
+      if (!boxRef.current) return; // the visitor is just leaving the page
       fillRef.current.style.setProperty("--progress", `${progress * 100}%`);
       const track = trackRef.current.getBoundingClientRect();
       const vertical = track.height > track.width;
@@ -37,6 +38,7 @@ export default function ScrollSteps() {
       frame = arrived ? 0 : requestAnimationFrame(move);
     }
     function onScroll() {
+      if (!boxRef.current) return;
       const box = boxRef.current.getBoundingClientRect();
       const screen = window.innerHeight;
       target = Math.min(1, Math.max(0, (screen * 0.8 - box.top) / (box.height + screen * 0.25)));
